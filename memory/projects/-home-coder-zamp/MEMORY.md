@@ -5,3 +5,4 @@
 - [Measure perf in the user's org](feedback_measure_in_users_org.md) — verify speedups on the org the user actually uses, not just the QA user-1 org
 - [Git author env override](reference_git_author_env_override.md) — workspace env forces author name `default`; set GIT_AUTHOR_NAME/GIT_COMMITTER_NAME when committing
 - [Brainstorm before changes](feedback_brainstorm_before_changes.md) — never edit code for a ticket until /superpowers:brainstorming has walked the user through issue + plan
+- [Subagents use scratch repos](feedback_subagent_scratch_repos.md) — subagents testing git/guard shell code must run in a mktemp repo, never the real checkout
