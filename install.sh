@@ -140,6 +140,9 @@ install_agent_memory() {
 # start. Both blocks are guarded on their role marker (written by provision-box.sh),
 # so this is a no-op on the Mac and on any non-pool workspace.
 run_pool_boot_hooks() {
+  if [ -f "$HOME/.agent-pool-hq" ] || [ -f "$HOME/.agent-pool-seat" ]; then
+    bash "$REPO_DIR/scripts/hq-forward/start.sh" || true
+  fi
   # HQ: re-arm the orchestrator loop. start-orchestrator.sh itself no-ops unless
   # ~/agent-pool/hot exists, so a paused pool stays paused across reboots.
   if [ -f "$HOME/.agent-pool-hq" ] && [ -x "$HOME/agent-pool/start-orchestrator.sh" ]; then
