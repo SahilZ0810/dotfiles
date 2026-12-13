@@ -8,3 +8,4 @@
 - [Subagents use scratch repos](feedback_subagent_scratch_repos.md) — subagents testing git/guard shell code must run in a mktemp repo, never the real checkout
 - [Personal skills in dotfiles](feedback_personal_skills_in_dotfiles.md) — new skills go in ~/.config/coderv2/dotfiles/config/skills, never zamp_dev_setup
 - [PR reviewer role](feedback_pr_reviewer_role.md) — review shared PRs with /code-review + /ponytail-review; save each correction the user gives as a feedback memory
+- [One thread per seat task](feedback_one_thread_per_seat_task.md) — T3 seats show only the active task thread; archive done/test/cleanup threads
