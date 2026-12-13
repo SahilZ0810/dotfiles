@@ -6,3 +6,4 @@
 - [Git author env override](reference_git_author_env_override.md) — workspace env forces author name `default`; set GIT_AUTHOR_NAME/GIT_COMMITTER_NAME when committing
 - [Brainstorm before changes](feedback_brainstorm_before_changes.md) — never edit code for a ticket until /superpowers:brainstorming has walked the user through issue + plan
 - [Subagents use scratch repos](feedback_subagent_scratch_repos.md) — subagents testing git/guard shell code must run in a mktemp repo, never the real checkout
+- [Personal skills in dotfiles](feedback_personal_skills_in_dotfiles.md) — new skills go in ~/.config/coderv2/dotfiles/config/skills, never zamp_dev_setup
