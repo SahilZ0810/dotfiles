@@ -10,3 +10,4 @@
 - [PR reviewer role](feedback_pr_reviewer_role.md) — review shared PRs with /code-review + /ponytail-review; save each correction the user gives as a feedback memory
 - [One thread per seat task](feedback_one_thread_per_seat_task.md) — T3 seats show only the active task thread; archive done/test/cleanup threads
 - [gh token stale workaround](reference_gh_token_stale_workaround.md) — gh 401 → use `coder external-auth access-token 3456`; review PRs from a scratch worktree
+- [Optimize for prod DB](feedback_optimize_for_prod_db.md) — rank Postgres perf work by prod pg_stat data, never the shared dev RDS
