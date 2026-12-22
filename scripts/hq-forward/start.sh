@@ -9,7 +9,12 @@ HQ="${HQ_WORKSPACE:-sahil-hq}"
 listening() { (exec 3<>"/dev/tcp/$1/$2") 2>/dev/null; }
 
 if [ -f "$HOME/.agent-pool-hq" ]; then
-  listening 127.0.0.1 18443 || setsid nohup python3 "$DIR/ts-forward.py" >/tmp/ts-forward.log 2>&1 </dev/null &
+  # Background only the python, not `listening || python` as a list: a backgrounded
+  # list runs in a subshell that keeps this script's stdout (coder's dotfiles | tee
+  # pipe) open, so the startup script never ends and HQ stays "starting" forever.
+  if ! listening 127.0.0.1 18443; then
+    setsid nohup python3 "$DIR/ts-forward.py" >/tmp/ts-forward.log 2>&1 </dev/null &
+  fi
 fi
 
 if [ -f "$HOME/.agent-pool-seat" ]; then
