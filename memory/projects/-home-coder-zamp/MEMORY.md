@@ -12,3 +12,4 @@
 - [gh token stale workaround](reference_gh_token_stale_workaround.md) — gh 401 → use `coder external-auth access-token 3456`; review PRs from a scratch worktree
 - [Optimize for prod DB](feedback_optimize_for_prod_db.md) — rank Postgres perf work by prod pg_stat data, never the shared dev RDS
 - [Slack: post only on explicit go](feedback_slack_post_only_on_explicit_go.md) — "create a thread and post this" = give drafts; send only on literal "post it"
+- [Times in IST](feedback_times_in_ist.md) — user is in India; convert UTC/pod times to IST in every reply
