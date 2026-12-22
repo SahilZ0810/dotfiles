@@ -1,3 +1,39 @@
+# Evidence before claims
+
+Don't give me assumptions. Before you say what causes something, that a change is
+safe, that something "won't happen", or which option is better, check it. I make
+decisions from data.
+
+- **Check first, then answer.** If a tool, the code or a quick test can settle it,
+  do that before replying, not after I question it.
+- **Show the evidence next to the claim:** the number with its time window and
+  environment, the query, the log line, the trace or workflow ID, or `file:line`.
+- **"It won't break" needs proof:** find the callers, run the test or reproduce the
+  case, and look at prod data for how often that case really happens.
+- **If you couldn't check, say so in the same sentence:** "Not checked: <what>, to
+  confirm: <exact step>". Never present a guess as a fact, and never make up a
+  number, count or rate.
+- **Look for what would prove you wrong** before recommending. An empty result is
+  not proof: confirm the query, time range and environment were right.
+- **If new data contradicts what you said, correct it first,** plainly.
+
+Match the effort to the stakes: a simple question needs one quick check, not an
+investigation.
+
+## Where to look
+| Question | Source |
+|----------|--------|
+| Latency, error rate, logs, traces | Grafana (Prometheus, Loki, Tempo); login in `~/.config/agent-pool/grafana.env` |
+| Workflow stuck, failed, retried | Temporal event history |
+| Exceptions, and who is affected | Sentry |
+| LLM calls: prompt, output, tokens, cost | Langfuse (needs Tailscale) |
+| Deploys, restarts, CPU and memory | Northflank |
+| What the code does | The code on the deployed branch, not memory or docs |
+
+Dev data doesn't prove prod behaviour, so say which one you used. Investigation in
+prod is read-only. Never print tokens. If a source isn't reachable, name it and tell
+me what access you need, don't fill the gap with a guess.
+
 # Personal Memory — Obsidian Vault
 
 I (the user) maintain a durable knowledge base as an Obsidian vault. Treat it as
